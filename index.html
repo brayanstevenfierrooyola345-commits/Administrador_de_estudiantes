@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrador de Estudiantes</title>
+    <link rel="stylesheet" href="app.css">
+    <script src="https://kit.fontawesome.com/YOUR_KIT_CODE.js"></script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">🎓</span>
+            <div>
+                <h1>EduControl</h1>
+                <p>Administrador de estudiantes</p>
+            </div>
+        </div>
+        <span class="status">Sistema activo</span>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <h2>Panel de administración</h2>
+                <p>Gestiona estudiantes y consulta sus resultados académicos.</p>
+            </div>
+            <div class="fecha" id="fecha"></div>
+        </section>
+
+        <!-- ESTADÍSTICAS -->
+        <section class="stats">
+
+            <article class="stat-card">
+                <span>👥</span>
+                <p>Total estudiantes</p>
+                <h2 id="totalEstudiantes">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <span>✅</span>
+                <p>Estudiantes aprobados</p>
+                <h2 id="totalAprobados">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <span>❌</span>
+                <p>Estudiantes reprobados</p>
+                <h2 id="totalReprobados">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <span>📊</span>
+                <p>Promedio general</p>
+                <h2 id="promedioGeneral">0.0</h2>
+            </article>
+
+        </section>
+
+        <!-- FORMULARIO -->
+        <section class="panel">
+
+            <div class="section-title">
+                <div>
+                    <h2 id="tituloFormulario">Registrar estudiante</h2>
+                    <p>Completa la información del estudiante.</p>
+                </div>
+            </div>
+
+            <form id="formularioEstudiante">
+
+                <input type="hidden" id="indiceEdicion">
+
+                <div class="form-grid">
+
+                    <div class="campo">
+                        <label for="nombre">Nombre completo</label>
+                        <input type="text" id="nombre"
+                            placeholder="Nombre del estudiante" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="documento">Documento</label>
+                        <input type="text" id="documento"
+                            placeholder="Número de documento" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="correo">Correo electrónico</label>
+                        <input type="email" id="correo"
+                            placeholder="correo@ejemplo.com" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="curso">Curso o programa</label>
+                        <input type="text" id="curso"
+                            placeholder="Ej. Desarrollo de Software" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="nota1">Primera calificación</label>
+                        <input type="number" id="nota1"
+                            min="0" max="5" step="0.1"
+                            placeholder="0.0" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="nota2">Segunda calificación</label>
+                        <input type="number" id="nota2"
+                            min="0" max="5" step="0.1"
+                            placeholder="0.0" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="nota3">Tercera calificación</label>
+                        <input type="number" id="nota3"
+                            min="0" max="5" step="0.1"
+                            placeholder="0.0" required>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary"
+                        id="btnGuardar">
+                        ➕ Registrar estudiante
+                    </button>
+
+                    <button type="button" class="btn-secondary"
+                        id="btnCancelar" hidden>
+                        Cancelar edición
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- TABLA DE ESTUDIANTES -->
+        <section class="panel">
+
+            <div class="table-header">
+                <div>
+                    <h2>Lista de estudiantes</h2>
+                    <p>Consulta y administra los registros.</p>
+                </div>
+
+                <input type="search" id="busqueda"
+                    placeholder="🔍 Buscar estudiante...">
+            </div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Estudiante</th>
+                            <th>Documento</th>
+                            <th>Curso</th>
+                            <th>Promedio</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaEstudiantes">
+                    </tbody>
+                </table>
+
+            </div>
+
+            <div id="mensajeVacio" class="empty">
+                <span>📚</span>
+                <h3>No hay estudiantes registrados</h3>
+                <p>Agrega un estudiante utilizando el formulario.</p>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>EduControl © 2026 - Administrador de Estudiantes</p>
+            <p>Desarrollado con HTML, CSS y JavaScript</p>
+        </footer>
+
+    </main>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
